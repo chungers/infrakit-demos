@@ -6,7 +6,8 @@ apt-get install -y jq
 
 wget -qO- https://get.docker.com/ | sh
 
-sudo usermod -aG docker {{ ref "/local/docker/user" }}
+# The docker group may not exist immediately after install; retry for a bit.
+for i in 1 2 3 4 5; do sudo usermod -aG docker {{ ref "/local/docker/user" }} && break || sleep 2; done
 
 # For Upstart ONLY (pre- Ubuntu 15.04)
 if [ -d "/var/log/upstart" ]; then

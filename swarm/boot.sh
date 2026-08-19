@@ -24,8 +24,11 @@ cat << EOF > /etc/docker/daemon.json
   "labels": {{ $dockerLabels | to_json }}
 }
 EOF
-kill -s HUP $(cat /var/run/docker.pid)  {{/* Reload the engine labels */}}
-sleep 5
+{{/* Reload the engine labels */}}
+if [ -e /var/run/docker.pid ]; then
+    kill -s HUP $(cat /var/run/docker.pid)
+    sleep 5
+fi
 {{ end }}
 
 ##### Set up Docker Swarm Mode  ##################################################
