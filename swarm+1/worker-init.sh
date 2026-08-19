@@ -17,8 +17,9 @@ cat << EOF > /etc/docker/daemon.json
 EOF
 
 # Tell engine to reload labels
-kill -s HUP $(cat /var/run/docker.pid)
-
-sleep 5
+if [ -e /var/run/docker.pid ]; then
+    kill -s HUP $(cat /var/run/docker.pid)
+    sleep 5
+fi
 
 docker swarm join --token {{  SWARM_JOIN_TOKENS.Worker }} {{ SPEC.SwarmJoinIP }}:2377

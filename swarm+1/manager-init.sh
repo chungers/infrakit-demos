@@ -20,8 +20,10 @@ cat << EOF > /etc/docker/daemon.json
 EOF
 
 {{/* Reload the engine labels */}}
-kill -s HUP $(cat /var/run/docker.pid)
-sleep 5
+if [ -e /var/run/docker.pid ]; then
+    kill -s HUP $(cat /var/run/docker.pid)
+    sleep 5
+fi
 
 {{ include "docker-remote-api.sh" }}{{/* starts :4243 */}}
 
